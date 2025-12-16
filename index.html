@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arjie Divinagracia - Portfolio</title>
+<style>
+    /* Reset & Base */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        line-height: 1.6;
+        color: #333;
+        overflow-x: hidden;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+    }
+    a { text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    /* Header */
+    header {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        z-index: 1000;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        padding: 1rem 2rem;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    nav { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.5rem; font-weight: bold; color: white; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { color: white; transition: opacity 0.3s; }
+    .nav-links a:hover { opacity: 0.7; }
+    .burger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .burger div { width: 25px; height: 3px; background: white; }
+
+    /* Hero Section */
+    .hero {
+        padding: 150px 2rem 100px;
+        text-align: center;
+        color: white;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+    }
+    .hero h1 { font-size: 3rem; margin-bottom: 1rem; }
+    .hero p { font-size: 1.2rem; margin-bottom: 2rem; }
+    .btn {
+        padding: 12px 30px;
+        background: white;
+        color: #667eea;
+        border-radius: 25px;
+        font-weight: bold;
+    }
+
+    /* General Sections */
+    section {
+        max-width: 1100px;
+        margin: 100px auto 50px; /* space below header */
+        padding: 50px 2rem;
+        border-radius: 15px;
+        background: rgba(255,255,255,0.85);
+    }
+    h2 { text-align: center; color: #667eea; margin-bottom: 2rem; font-size: 2.5rem; }
+
+    /* About */
+    .about-content {
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        gap: 2rem;
+        align-items: center;
+    }
+    .profile-img {
+        width: 250px;
+        height: 250px;
+        border-radius: 50%;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        margin: 0 auto;
+    }
+    .profile-img img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* Skills */
+    .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+    }
+    .skill-card {
+        background: white;
+        padding: 2rem;
+        border-radius: 10px;
+        text-align: center;
+    }
+    .skill-card h3 { color: #667eea; margin-bottom: 1rem; }
+    .progress-bar { background: #e0e0e0; height: 10px; border-radius: 10px; overflow: hidden; margin-top: 1rem; }
+    .progress { background: linear-gradient(135deg,#667eea,#764ba2); height: 100%; width: 0%; transition: width 1s ease; }
+
+    /* Projects */
+    .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+    }
+    .project-card {
+        background: white;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    .project-img { height: 200px; overflow: hidden; }
+    .project-img img { width: 100%; height: 100%; object-fit: cover; }
+    .project-content { padding: 1.5rem; }
+    .project-content h3 { color: #667eea; margin-bottom: 0.5rem; }
+
+    /* Contact */
+    .contact-form { max-width: 600px; margin: 0 auto; }
+    .form-group { margin-bottom: 1.5rem; }
+    .form-group label { font-weight: bold; color: #667eea; margin-bottom: 0.5rem; display: block; }
+    .form-group input, .form-group textarea { width: 100%; padding: 12px; border-radius: 5px; border: 2px solid #e0e0e0; }
+    .form-group input:focus, .form-group textarea:focus { outline: none; border-color: #667eea; }
+    .submit-btn {
+        width: 100%;
+        padding: 12px;
+        background: linear-gradient(135deg,#667eea,#764ba2);
+        color: white;
+        border-radius: 25px;
+        border: none;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    /* Footer */
+    footer {
+        text-align: center;
+        padding: 2rem;
+        background: #333;
+        color: white;
+    }
+
+    /* Responsive */
+    @media (max-width:768px){
+        .nav-links { position: fixed; right:-100%; top:70px; flex-direction: column; background: linear-gradient(135deg,#667eea,#764ba2); width:100%; text-align:center; padding:2rem 0; transition:0.3s; }
+        .nav-links.active { right:0; }
+        .burger { display: flex; flex-direction: column; gap:5px; cursor:pointer; }
+        .hero h1 { font-size: 2rem; }
+        .about-content { grid-template-columns: 1fr; text-align: center; }
+        .profile-img { margin: 0 auto; }
+    }
+    .img-popup {
+    display: none; /* Hidden by default */
+    position: fixed;
+    z-index: 2000;
+    padding-top: 60px;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background: rgba(0,0,0,0.9);
+    transition: 0.3s;
+}
+
+.img-popup .popup-content {
+    margin: auto;
+    display: block;
+    max-width: 90%;
+    max-height: 80%;
+    animation: zoomIn 0.3s;
+}
+
+.img-popup .close {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    color: white;
+    font-size: 40px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.img-popup .close:hover { color: #ccc; }
+
+@keyframes zoomIn {
+    from { transform: scale(0.7); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+</style>
+</head>
+<body>
+    <div id="img-popup" class="img-popup">
+    <span class="close">&times;</span>
+    <img class="popup-content" id="popup-img">
+</div>
+<header>
+<nav>
+    <div class="logo">Arjie Divinagracia</div>
+    <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="burger">
+        <div></div><div></div><div></div>
+    </div>
+</nav>
+</header>
+
+<section id="home" class="hero">
+    <h1>Hello, I'm Arjie Divinagracia</h1>
+   <p class="typing" data-text="Information System Student | Web Developer | Problem Solver"></p>
+    <a href="#contact" class="btn">Contact Me</a>
+</section>
+
+<section id="about">
+    <h2>About Me</h2>
+    <div class="about-content">
+        <div class="profile-img"><img src="arjie.jpg" alt="Arjie Divinagracia"></div>
+        <div>
+            <p>I'm a passionate Information System student with a love for creating innovative web solutions. Currently pursuing my degree, I've developed strong skills in front-end and back-end development, with a particular interest in creating user-friendly interfaces.</p>
+            <p style="margin-top:1rem;">When I'm not coding, you can find me exploring new technologies, contributing to open-source projects, or working on personal projects that solve real-world problems.</p>
+        </div>
+    </div>
+</section>
+
+<section id="skills">
+    <h2>My Skills</h2>
+    <div class="skills-grid">
+        <div class="skill-card">
+            <h3>HTML</h3>
+            <p>Expert in creating structured and semantic web pages using HTML5.</p>
+            <div class="progress-bar"><div class="progress" data-progress="95"></div></div>
+        </div>
+        <div class="skill-card">
+            <h3>CSS</h3>
+            <p>Proficient in styling responsive and visually appealing websites with CSS3.</p>
+            <div class="progress-bar"><div class="progress" data-progress="90"></div></div>
+        </div>
+        <div class="skill-card">
+            <h3>JavaScript</h3>
+            <p>Experienced in adding interactivity and dynamic behavior to web pages using JS.</p>
+            <div class="progress-bar"><div class="progress" data-progress="85"></div></div>
+        </div>
+        <div class="skill-card">
+            <h3>PHP</h3>
+            <p>Experienced in server-side scripting to build dynamic web applications.</p>
+            <div class="progress-bar"><div class="progress" data-progress="80"></div></div>
+        </div>
+        <div class="skill-card">
+            <h3>MySQL</h3>
+            <p>Skilled in designing, managing, and querying databases efficiently.</p>
+            <div class="progress-bar"><div class="progress" data-progress="85"></div></div>
+        </div>
+        <div class="skill-card">
+            <h3>C++</h3>
+            <p>Proficient in object-oriented programming and algorithm design using C++.</p>
+            <div class="progress-bar"><div class="progress" data-progress="75"></div></div>
+        </div>
+    </div>
+</section>
+
+
+<section id="projects">
+    <h2>My Projects</h2>
+    <div class="projects-grid">
+    <div class="project-card">
+        <div class="project-img">
+            <img src="ha.png" alt="Booking App" class="popup-img">
+        </div>
+        <div class="project-content">
+            <h3>Booking App</h3>
+            <p>A responsive booking application that provides real-time cottage availability information.</p>
+        </div>
+    </div>
+    <div class="project-card">
+        <div class="project-img">
+            <img src="arduino.jpg" alt="Arduino Project" class="popup-img">
+        </div>
+        <div class="project-content">
+            <h3>Arduino Project</h3>
+            <p>A responsive booking application that provides real-time cottage availability information.</p>
+        </div>
+    </div>
+</div>
+</section>
+
+<section id="contact">
+    <h2>Contact Me</h2>
+    <form class="contact-form">
+        <div class="form-group"><label for="name">Name</label><input type="text" id="name" required></div>
+        <div class="form-group"><label for="email">Email</label><input type="email" id="email" required></div>
+        <div class="form-group"><label for="message">Message</label><textarea id="message" required></textarea></div>
+        <button type="submit" class="submit-btn">Send Message</button>
+    </form>
+</section>
+
+<footer>
+    <p>&copy; 2025 Arjie Divinagracia. All rights reserved.</p>
+</footer>
+
+<script>
+    // Burger toggle
+    const burger = document.querySelector('.burger');
+    const nav = document.querySelector('.nav-links');
+    burger.addEventListener('click', ()=> nav.classList.toggle('active'));
+    document.querySelectorAll('.nav-links li').forEach(link=>link.addEventListener('click',()=>nav.classList.remove('active')));
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor=>{
+        anchor.addEventListener('click',e=>{
+            e.preventDefault();
+            document.querySelector(anchor.getAttribute('href')).scrollIntoView({behavior:'smooth', block:'start'});
+        });
+    });
+
+    // Animate progress bars
+    const progressBars = document.querySelectorAll('.progress');
+    const animateProgress = () => {
+        progressBars.forEach(bar=>{
+            const rect = bar.getBoundingClientRect();
+            if(rect.top < window.innerHeight && rect.bottom >= 0){
+                bar.style.width = bar.getAttribute('data-progress')+'%';
+            }
+        });
+    };
+    window.addEventListener('scroll',animateProgress);
+    animateProgress();
+
+    // Form alert
+    const form=document.querySelector('.contact-form');
+    form.addEventListener('submit',e=>{e.preventDefault();alert('Thank you for your message!'); form.reset();});
+    // Smooth scroll - center section in viewport
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', e => {
+        e.preventDefault();
+        const target = document.querySelector(anchor.getAttribute('href'));
+        if (target) {
+            target.scrollIntoView({
+                behavior: 'smooth',
+                block: 'center' // <-- Center the section in the viewport
+            });
+        }
+    });
+});
+
+</script>
+<script>
+// Popup logic
+const popup = document.getElementById('img-popup');
+const popupImg = document.getElementById('popup-img');
+const closeBtn = document.querySelector('.img-popup .close');
+
+document.querySelectorAll('.popup-img').forEach(img => {
+    img.addEventListener('click', () => {
+        popup.style.display = 'block';
+        popupImg.src = img.src;
+    });
+});
+
+// Close modal
+closeBtn.addEventListener('click', () => { popup.style.display = 'none'; });
+popup.addEventListener('click', e => { if(e.target === popup) popup.style.display = 'none'; });
+</script>
+<script>
+// Typing effect function
+function typeText(el, speed = 50) {
+    const text = el.getAttribute('data-text');
+    let i = 0;
+    el.textContent = ''; // clear text first
+    const interval = setInterval(() => {
+        el.textContent += text[i];
+        i++;
+        if(i >= text.length) clearInterval(interval);
+    }, speed);
+}
+
+// Trigger typing on page load
+document.addEventListener('DOMContentLoaded', () => {
+    const heroElements = document.querySelectorAll('.hero .typing');
+    heroElements.forEach(el => typeText(el, 50)); // Adjust speed if needed
+});
+</script>
+</body>
+</html>
